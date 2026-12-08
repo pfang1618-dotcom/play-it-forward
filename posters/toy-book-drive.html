@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Toy &amp; Book Drive Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Serif+Display&family=Oswald:wght@500;600;700&family=Playfair+Display+SC:wght@700;900&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=block" rel="stylesheet">
+<style>
+  :root {
+    --red: #D3141B;
+    --red-deep: #9E0F15;
+    --wine: #7C0B10;
+    --cream: #FFF8EC;
+    --cream-2: #FFEFD4;
+    --green: #17844A;
+    --gold: #F0B23C;
+    --kraft: #E7A766;
+    --kraft-dark: #B9773F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--red-deep); }
+  body { font-family: 'Archivo', Arial, sans-serif; color: var(--wine); font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+
+  .poster { width: 1080px; height: 1350px; padding: 24px; background: var(--red-deep); }
+  .panel {
+    position: relative; width: 100%; height: 100%;
+    background: var(--cream); border-radius: 28px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 150px 44px 0;
+  }
+  .panel::after { /* thin inset line, like a printed card edge */
+    content: ""; position: absolute; inset: 10px; border-radius: 20px;
+    border: 2px solid rgba(158, 15, 21, 0.18); pointer-events: none;
+  }
+  .deco { position: absolute; inset: 0; pointer-events: none; }
+  .garland { position: absolute; top: 0; left: 0; }
+
+  .brand {
+    position: relative; z-index: 1;
+    font-family: 'Playfair Display SC', serif; font-weight: 900;
+    font-size: 34px; letter-spacing: 0.02em; color: var(--red);
+    text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px;
+  }
+
+  .hero-art { position: relative; z-index: 1; margin-top: 6px; width: 520px; height: 280px; }
+
+  .title { position: relative; z-index: 1; text-align: center; line-height: 1; margin-top: -2px; }
+  .title .t1 {
+    display: block; font-family: 'DM Serif Display', serif; font-size: 132px;
+    color: var(--wine); letter-spacing: -0.035em; line-height: 0.9;
+    text-shadow: 4px 5px 0 rgba(60, 20, 10, 0.16);
+  }
+  .title .t2 {
+    display: block; font-family: 'Archivo', sans-serif; font-weight: 900;
+    font-variation-settings: 'wdth' 125; font-size: 124px; letter-spacing: 0.02em;
+    color: var(--red); line-height: 0.95; margin-top: 2px;
+    text-shadow: 4px 5px 0 rgba(60, 20, 10, 0.14);
+  }
+
+  .benefit {
+    position: relative; z-index: 1; margin-top: 18px; text-align: center;
+    font-size: 27px; font-weight: 500; color: var(--wine); line-height: 1.3;
+  }
+  .benefit b { font-weight: 800; }
+
+  .collect {
+    position: relative; z-index: 1; margin-top: 16px; text-align: center;
+    font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 40px;
+    letter-spacing: 0.01em; color: var(--green); line-height: 1.1;
+  }
+  .collect small {
+    display: block; font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600;
+    font-size: 27px; color: var(--red-deep); letter-spacing: 0; margin-top: 6px;
+  }
+
+  .info {
+    position: relative; z-index: 1; margin-top: 26px; width: 100%;
+    display: grid; grid-template-columns: 318px 1fr; gap: 30px; align-items: start;
+  }
+
+  .left { display: flex; flex-direction: column; gap: 20px; }
+  .date { display: flex; align-items: center; gap: 14px; }
+  .ico { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
+  .date-k { font-size: 22px; font-weight: 600; color: var(--red-deep); }
+  .date-v { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 32px; color: var(--wine); line-height: 1.05; }
+
+  .raffle {
+    border: 3px solid var(--red); border-radius: 22px; background: #fff;
+    padding: 14px 10px 15px; text-align: center;
+    box-shadow: 4px 5px 0 rgba(158, 15, 21, 0.14);
+  }
+  .raffle-h { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 29px; text-transform: uppercase; color: var(--red); letter-spacing: 0.02em; line-height: 1; }
+  .raffle-p { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 21px; letter-spacing: -0.01em; color: var(--wine); margin-top: 7px; white-space: nowrap; }
+  .raffle-s { font-size: 17.5px; font-weight: 500; color: var(--wine); line-height: 1.3; margin-top: 7px; }
+
+  .locs-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .locs-h { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 30px; color: var(--red); line-height: 1; }
+  .locs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 14px 18px; }
+  .loc { display: flex; align-items: center; gap: 11px; }
+  .pin { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
+  .loc b { display: block; font-size: 23px; font-weight: 800; color: var(--wine); line-height: 1.1; letter-spacing: -0.005em; }
+  .loc .city { display: block; font-size: 18.5px; font-weight: 500; color: var(--red-deep); line-height: 1.25; }
+
+  .foot {
+    position: absolute; left: 0; right: 0; bottom: 30px; z-index: 1; text-align: center;
+  }
+  .foot .thanks { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; font-size: 24px; color: var(--wine); }
+  .foot .mail { margin-top: 4px; font-size: 21px; font-weight: 700; color: var(--red); letter-spacing: 0.01em; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="panel">
+
+    <!-- background decoration: big corner snowflakes + soft sparkles -->
+    <svg class="deco" width="1032" height="1302" viewBox="0 0 1032 1302" aria-hidden="true">
+      <defs>
+        <symbol id="flake" viewBox="-50 -50 100 100">
+          <g stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g id="arm"><line x1="0" y1="0" x2="0" y2="-45"/><polyline points="-11,-39 0,-29 11,-39"/><polyline points="-8,-21 0,-13 8,-21"/></g>
+            <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+            <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+          </g>
+        </symbol>
+        <symbol id="spark" viewBox="-10 -10 20 20">
+          <path d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10 Z" fill="currentColor"/>
+        </symbol>
+      </defs>
+      <g style="color:#D3141B" opacity="0.55">
+        <use href="#flake" x="-62" y="196" width="190" height="190"/>
+        <use href="#flake" x="112" y="350" width="70" height="70"/>
+        <use href="#flake" x="906" y="236" width="170" height="170"/>
+        <use href="#flake" x="844" y="430" width="64" height="64"/>
+        <use href="#flake" x="-48" y="1150" width="150" height="150"/>
+        <use href="#flake" x="935" y="1160" width="140" height="140"/>
+      </g>
+      <g style="color:#F0B23C">
+        <use href="#spark" x="210" y="200" width="22" height="22"/>
+        <use href="#spark" x="790" y="196" width="26" height="26"/>
+        <use href="#spark" x="250" y="445" width="18" height="18"/>
+        <use href="#spark" x="804" y="370" width="18" height="18"/>
+        <use href="#spark" x="58" y="560" width="20" height="20"/>
+        <use href="#spark" x="956" y="560" width="22" height="22"/>
+        <use href="#spark" x="150" y="1218" width="18" height="18"/>
+        <use href="#spark" x="870" y="1222" width="18" height="18"/>
+      </g>
+      <g style="color:#D3141B" opacity="0.35">
+        <use href="#spark" x="300" y="262" width="14" height="14"/>
+        <use href="#spark" x="728" y="300" width="14" height="14"/>
+        <use href="#spark" x="40" y="455" width="12" height="12"/>
+        <use href="#spark" x="985" y="470" width="12" height="12"/>
+      </g>
+    </svg>
+
+    <!-- clothesline of little toys and books, filled in by the script below -->
+    <svg class="garland" id="garland" width="1032" height="140" viewBox="0 0 1032 140" aria-hidden="true"></svg>
+
+    <div class="brand">Play It Forward</div>
+
+    <!-- overflowing donation box -->
+    <svg class="hero-art" viewBox="0 0 560 302" aria-hidden="true">
+      <ellipse cx="280" cy="294" rx="182" ry="9" fill="#7C0B10" opacity="0.12"/>
+      <!-- box interior -->
+      <polygon points="150,168 410,168 388,146 172,146" fill="#9C5F2E"/>
+      <!-- books -->
+      <g transform="rotate(-15 205 170)">
+        <rect x="176" y="52" width="48" height="122" rx="5" fill="#17844A"/>
+        <rect x="176" y="52" width="48" height="10" rx="4" fill="#0F6638"/>
+        <rect x="176" y="84" width="48" height="7" fill="#FFE2A8"/>
+        <rect x="176" y="140" width="48" height="7" fill="#FFE2A8"/>
+      </g>
+      <g transform="rotate(-5 236 170)">
+        <rect x="214" y="74" width="40" height="100" rx="5" fill="#D3141B"/>
+        <rect x="214" y="96" width="40" height="6" fill="#FFE2A8"/>
+        <rect x="222" y="112" width="24" height="18" rx="3" fill="#FFE2A8"/>
+        <rect x="214" y="150" width="40" height="6" fill="#FFE2A8"/>
+      </g>
+      <!-- beach ball (behind the bear's shoulder) -->
+      <g transform="translate(372 114)">
+        <circle r="36" fill="#FFF3DC"/>
+        <path d="M0 -36 A36 36 0 0 1 31 18 Q12 2 0 -36 Z" fill="#D3141B"/>
+        <path d="M31 18 A36 36 0 0 1 -31 18 Q0 8 31 18 Z" fill="#17844A"/>
+        <path d="M-31 18 A36 36 0 0 1 0 -36 Q-12 2 -31 18 Z" fill="#F0B23C"/>
+        <circle r="7" fill="#FFF3DC"/>
+        <circle r="36" fill="none" stroke="#7C0B10" stroke-opacity="0.15" stroke-width="2"/>
+      </g>
+      <!-- teddy bear -->
+      <g transform="translate(306 0)">
+        <circle cx="-36" cy="52" r="19" fill="#9A5F33"/><circle cx="36" cy="52" r="19" fill="#9A5F33"/>
+        <circle cx="-36" cy="52" r="9" fill="#EBC092"/><circle cx="36" cy="52" r="9" fill="#EBC092"/>
+        <ellipse cx="0" cy="168" rx="52" ry="46" fill="#A8693A"/>
+        <circle cx="0" cy="92" r="50" fill="#B37543"/>
+        <ellipse cx="0" cy="110" rx="22" ry="17" fill="#EBC092"/>
+        <circle cx="-17" cy="83" r="5.5" fill="#3A2213"/><circle cx="17" cy="83" r="5.5" fill="#3A2213"/>
+        <circle cx="-15.5" cy="81.5" r="1.6" fill="#fff"/><circle cx="18.5" cy="81.5" r="1.6" fill="#fff"/>
+        <ellipse cx="0" cy="103" rx="7.5" ry="5.5" fill="#3A2213"/>
+        <path d="M-8 116 Q0 123 8 116" stroke="#3A2213" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- bow tie -->
+        <path d="M0 140 L-20 130 L-20 152 Z M0 140 L20 130 L20 152 Z" fill="#D3141B"/>
+        <circle cx="0" cy="140" r="6" fill="#9E0F15"/>
+      </g>
+      <!-- side flaps -->
+      <polygon points="150,168 172,146 118,112 92,140" fill="#F1BD84" stroke="#C98648" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="410,168 388,146 442,112 468,140" fill="#F1BD84" stroke="#C98648" stroke-width="2" stroke-linejoin="round"/>
+      <!-- box front -->
+      <rect x="150" y="168" width="260" height="126" rx="4" fill="#E7A766"/>
+      <rect x="150" y="268" width="260" height="26" rx="4" fill="#D69252" opacity="0.6"/>
+      <rect x="150" y="168" width="260" height="8" fill="#C98648" opacity="0.5"/>
+      <rect x="196" y="200" width="168" height="58" rx="10" fill="#FFF3DC" stroke="#D3141B" stroke-width="3"/>
+      <text x="280" y="241" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="31" letter-spacing="3" fill="#D3141B">DONATE</text>
+    </svg>
+
+    <h1 class="title"><span class="t1">toy &amp; book</span><span class="t2">DRIVE</span></h1>
+
+    <p class="benefit">Benefiting kids at the <b>PAL Center</b> &amp; <b>Footsteps Child Care</b> in Redwood City</p>
+
+    <p class="collect">Collecting toys, books, plushies, puzzles &amp; games<small>New or gently used, for kids of all ages</small></p>
+
+    <section class="info">
+      <div class="left">
+        <div class="date">
+          <span class="ico">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="12" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="16" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="8" cy="18" r="0.6" fill="#FFF8EC"/></svg>
+          </span>
+          <div><div class="date-k">Donate by</div><div class="date-v">Friday, Dec. 18</div></div>
+        </div>
+        <div class="raffle">
+          <div class="raffle-h">Enter our raffle!</div>
+          <div class="raffle-p">1st $150 • 2nd $100 • 3rd $75</div>
+          <div class="raffle-s">Scan the QR code on the box and add a photo of your donation.</div>
+        </div>
+      </div>
+
+      <div class="locs-wrap">
+        <div class="locs-h">Drop off at any of these locations:</div>
+        <div class="locs" id="locs"></div>
+      </div>
+    </section>
+
+    <div class="foot">
+      <div class="thanks">Thank you for helping every kid have something to unwrap!</div>
+      <div class="mail">rpftoygamedrives@gmail.com</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Drop-off locations, north to south. Edit this list to update the poster.
+  const LOCATIONS = [
+    ['Laurel Street Arts', 'San Mateo'],
+    ['Spirit Play Labs', 'Belmont'],
+    ['CalColor', 'Belmont'],
+    ['Reach and Teach', 'San Carlos'],
+    ['Session Zero', 'San Carlos'],
+    ['Sunshine HK Cafe', 'San Carlos'],
+    ['The Reading Bug', 'Redwood City'],
+  ];
+  const pinSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#FFF8EC"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>';
+  document.getElementById('locs').innerHTML = LOCATIONS.map(([name, city]) =>
+    `<div class="loc"><span class="pin">${pinSvg}</span><div><b>${name}</b><span class="city">${city}</span></div></div>`
+  ).join('');
+
+  // Clothesline across the top: a sagging string with toys and books pinned to it.
+  const items = {
+    book: (c, d) => `<rect x="-19" y="6" width="38" height="50" rx="3" fill="${c}"/><rect x="-19" y="6" width="8" height="50" rx="2" fill="${d}"/><rect x="-6" y="18" width="19" height="5" rx="2" fill="#FFE2A8"/><rect x="-6" y="27" width="13" height="4" rx="2" fill="#FFE2A8"/>`,
+    block: (c, l) => `<rect x="-20" y="6" width="40" height="40" rx="6" fill="#FFF3DC" stroke="${c}" stroke-width="4"/><text x="0" y="36" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="${c}">${l}</text>`,
+    gift: (c, r) => `<rect x="-19" y="16" width="38" height="36" rx="3" fill="${c}"/><rect x="-22" y="9" width="44" height="11" rx="2" fill="${c}" opacity="0.85"/><rect x="-4" y="9" width="8" height="43" fill="${r}"/><path d="M0 10 C-13 -3 -20 8 -7 11 Z M0 10 C13 -3 20 8 7 11 Z" fill="${r}"/>`,
+    bear: () => `<circle cx="-15" cy="13" r="8" fill="#9A5F33"/><circle cx="15" cy="13" r="8" fill="#9A5F33"/><circle cx="-15" cy="13" r="3.8" fill="#EBC092"/><circle cx="15" cy="13" r="3.8" fill="#EBC092"/><circle cx="0" cy="31" r="21" fill="#B37543"/><ellipse cx="0" cy="38" rx="9.5" ry="7.5" fill="#EBC092"/><circle cx="-7.5" cy="27" r="2.5" fill="#3A2213"/><circle cx="7.5" cy="27" r="2.5" fill="#3A2213"/><ellipse cx="0" cy="35" rx="3.4" ry="2.5" fill="#3A2213"/>`,
+    star: () => `<path d="M0 6 L7 22 L24 23 L11 34 L15 51 L0 42 L-15 51 L-11 34 L-24 23 L-7 22 Z" fill="#F0B23C" stroke="#D3961F" stroke-width="2" stroke-linejoin="round"/>`,
+    puzzle: (c) => `<path d="M-18 12 h11 a7 7 0 1 1 14 0 h11 v13 a7 7 0 1 0 0 14 v13 h-36 v-13 a7 7 0 1 1 0 -14 z" fill="${c}"/>`,
+  };
+  const row = [
+    items.book('#D3141B', '#9E0F15'), items.block('#17844A', 'A'), items.bear(), items.gift('#17844A', '#D3141B'),
+    items.star(), items.book('#17844A', '#0F6638'), items.puzzle('#F0B23C'), items.block('#D3141B', 'B'),
+    items.gift('#D3141B', '#F0B23C'), items.bear(), items.book('#2B4C7E', '#1C3459'), items.block('#F0B23C', 'C'),
+  ];
+  const W = 1032, x0 = -10, x1 = W + 10, sag = 46, yTop = 18;
+  const curveY = t => yTop + 4 * sag * t * (1 - t);
+  let svg = `<path d="M ${x0} ${yTop} Q ${W / 2} ${yTop + 2 * sag} ${x1} ${yTop}" stroke="#7C0B10" stroke-opacity="0.55" stroke-width="2.5" fill="none"/>`;
+  row.forEach((g, i) => {
+    const x = 56 + i * ((W - 112) / (row.length - 1));
+    const t = (x - x0) / (x1 - x0);
+    const y = curveY(t);
+    const tilt = (i % 2 ? 1 : -1) * (3 + (i % 3) * 2);
+    svg += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt})">${g}<rect x="-4" y="-9" width="8" height="19" rx="2" fill="#C98648"/><rect x="-4" y="-1" width="8" height="2" fill="#9C5F2E"/></g>`;
+  });
+  document.getElementById('garland').innerHTML = svg;
+</script>
+</body>
+</html>
