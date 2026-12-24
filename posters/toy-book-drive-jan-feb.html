@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Toy &amp; Book Drive Poster (January to February)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=block" rel="stylesheet">
+<style>
+  /* Layout follows the Winter Sock Drive poster: framed panel, clothesline of
+     hanging items, donation box, two-line title, gold "collecting" line, then
+     date + logo on the left and drop-off locations on the right. */
+  :root {
+    --frame: #C21E26;
+    --frame-dark: #9A141B;
+    --pine: #0E4D33;
+    --pine-mid: #146343;
+    --pine-deep: #0A3B27;
+    --gold: #F6C945;
+    --white: #FFFFFF;
+    --mist: #CFE6D8;
+    --red: #D7262E;
+    --berry: #E23A3F;
+    --leaf: #3DBB74;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--frame); }
+  body { font-family: 'Poppins', Arial, sans-serif; color: var(--white); }
+
+  .poster { position: relative; width: 1080px; height: 1350px; padding: 38px 38px 78px; background: var(--frame); }
+  .panel {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(ellipse 80% 55% at 50% 26%, var(--pine-mid) 0%, var(--pine) 58%, var(--pine-deep) 100%);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 112px 52px 0;
+  }
+  .deco { position: absolute; inset: 0; pointer-events: none; }
+  .garland { position: absolute; top: 0; left: 0; }
+
+  .hero-art { position: relative; z-index: 1; width: 520px; height: 305px; }
+
+  .title {
+    position: relative; z-index: 1; text-align: center; margin-top: 14px;
+    font-weight: 800; color: var(--white); line-height: 0.96; letter-spacing: -0.01em;
+    text-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+  }
+  .title .t1 { display: block; font-size: 104px; }
+  .title .t2 { display: block; font-size: 120px; letter-spacing: 0.01em; }
+  .hatted { position: relative; display: inline-block; }
+  .title-hat { position: absolute; left: 4px; top: -63px; width: 96px; height: 80px; transform: rotate(-12deg); filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.22)); }
+
+  .org {
+    position: relative; z-index: 1; margin-top: 18px; text-align: center;
+    font-size: 26px; font-weight: 500; line-height: 1.3; color: var(--white);
+  }
+  .org b { font-weight: 700; }
+
+  .collect {
+    position: relative; z-index: 1; margin-top: 16px; text-align: center;
+    font-weight: 700; font-size: 40px; line-height: 1.15; color: var(--gold); letter-spacing: -0.005em;
+  }
+  .collect-sub {
+    position: relative; z-index: 1; margin-top: 4px; text-align: center;
+    font-weight: 700; font-size: 26px; color: var(--gold);
+  }
+
+  .info {
+    position: relative; z-index: 1; margin-top: 26px; width: 100%;
+    display: grid; grid-template-columns: 330px 1fr; gap: 30px; align-items: center;
+  }
+  .left { display: flex; flex-direction: column; gap: 34px; }
+  .date { display: flex; align-items: center; gap: 16px; }
+  .ico { flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--white); display: grid; place-items: center; }
+  .date-v { font-size: 29px; font-weight: 500; line-height: 1.12; }
+
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 92px; height: 92px; flex: none; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.2)); }
+  .brand-name { font-size: 25px; font-weight: 700; line-height: 1.1; }
+  .brand-tag { font-size: 13.5px; font-weight: 600; letter-spacing: 0.16em; color: var(--gold); margin-top: 5px; }
+
+  .locs { display: flex; flex-direction: column; gap: 9px; }
+  .loc { display: flex; align-items: center; gap: 14px; }
+  .pin { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--white); display: grid; place-items: center; }
+  .loc-t { font-size: 23px; font-weight: 600; line-height: 1.15; }
+  .loc-t span { font-weight: 400; color: var(--mist); font-size: 19px; margin-left: 6px; }
+
+  .thanks {
+    position: absolute; left: 0; right: 0; bottom: 24px; text-align: center;
+    font-size: 21px; font-weight: 500; font-style: italic; color: var(--white);
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="panel">
+
+    <!-- background: snowflakes, sparkles and snow dots, thickest around the box like the sock poster -->
+    <svg class="deco" width="1004" height="1234" viewBox="0 0 1004 1234" aria-hidden="true">
+      <defs>
+        <symbol id="flake" viewBox="-50 -50 100 100">
+          <g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g id="arm"><line x1="0" y1="0" x2="0" y2="-45"/><polyline points="-11,-39 0,-29 11,-39"/><polyline points="-8,-21 0,-13 8,-21"/></g>
+            <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+            <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+          </g>
+        </symbol>
+        <symbol id="spark" viewBox="-10 -10 20 20">
+          <path d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10 Z" fill="currentColor"/>
+        </symbol>
+      </defs>
+      <g id="flakes" style="color:#FFFFFF"></g>
+      <g id="sparks"></g>
+      <g id="dots" fill="#FFFFFF"></g>
+    </svg>
+
+    <!-- clothesline of Christmas things, filled in by the script below -->
+    <svg class="garland" id="garland" width="1004" height="150" viewBox="0 0 1004 150" aria-hidden="true"></svg>
+
+    <!-- donation box with toys, wrapped for Christmas -->
+    <svg class="hero-art" viewBox="0 -28 560 328" aria-hidden="true">
+      <ellipse cx="280" cy="292" rx="190" ry="10" fill="#000" opacity="0.22"/>
+      <!-- box interior -->
+      <polygon points="150,166 410,166 388,144 172,144" fill="#7E0F15"/>
+      <!-- green book -->
+      <g transform="rotate(-16 200 170)">
+        <rect x="170" y="56" width="50" height="118" rx="5" fill="#3DBB74"/>
+        <rect x="170" y="56" width="10" height="118" rx="3" fill="#239055"/>
+        <rect x="184" y="84" width="30" height="7" rx="3" fill="#FFF3D6"/>
+        <rect x="184" y="98" width="20" height="6" rx="3" fill="#FFF3D6"/>
+      </g>
+      <!-- board game box -->
+      <g transform="rotate(-6 236 170)">
+        <rect x="206" y="88" width="64" height="86" rx="5" fill="#F6C945"/>
+        <rect x="214" y="96" width="48" height="48" rx="4" fill="#FFFFFF"/>
+        <rect x="214" y="96" width="24" height="24" fill="#D7262E"/><rect x="238" y="120" width="24" height="24" fill="#D7262E"/>
+        <circle cx="226" cy="132" r="6" fill="#0E4D33"/><circle cx="250" cy="108" r="6" fill="#0E4D33"/>
+      </g>
+      <!-- candy cane -->
+      <g transform="rotate(14 392 150)">
+        <path d="M398 172 L398 62 A20 20 0 0 0 358 62 L358 72" stroke="#FFFFFF" stroke-width="15" fill="none" stroke-linecap="round"/>
+        <path d="M398 172 L398 62 A20 20 0 0 0 358 62 L358 72" stroke="#D7262E" stroke-width="15" fill="none" stroke-dasharray="11 11"/>
+      </g>
+      <!-- small gold gift behind the bear's shoulder -->
+      <g transform="rotate(8 372 140)">
+        <rect x="338" y="104" width="64" height="56" rx="4" fill="#F6C945"/>
+        <rect x="334" y="96" width="72" height="16" rx="3" fill="#E5B12E"/>
+        <rect x="364" y="96" width="12" height="64" fill="#D7262E"/>
+        <path d="M370 97 C352 78 340 92 362 98 Z M370 97 C388 78 400 92 378 98 Z" fill="#D7262E"/>
+      </g>
+      <!-- teddy bear in a Santa hat -->
+      <g transform="translate(304 2)">
+        <circle cx="-38" cy="58" r="18" fill="#9A5F33"/><circle cx="-38" cy="58" r="8.5" fill="#EBC092"/>
+        <ellipse cx="0" cy="170" rx="52" ry="44" fill="#A8693A"/>
+        <circle cx="0" cy="96" r="50" fill="#B37543"/>
+        <ellipse cx="0" cy="114" rx="22" ry="17" fill="#EBC092"/>
+        <circle cx="-17" cy="90" r="5.5" fill="#3A2213"/><circle cx="17" cy="90" r="5.5" fill="#3A2213"/>
+        <circle cx="-15.5" cy="88.5" r="1.6" fill="#fff"/><circle cx="18.5" cy="88.5" r="1.6" fill="#fff"/>
+        <ellipse cx="0" cy="107" rx="7.5" ry="5.5" fill="#3A2213"/>
+        <path d="M-8 120 Q0 127 8 120" stroke="#3A2213" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="-27" cy="110" r="7" fill="#E88C7A" opacity="0.45"/><circle cx="27" cy="110" r="7" fill="#E88C7A" opacity="0.45"/>
+        <!-- scarf -->
+        <path d="M-40 140 Q0 156 40 140 L40 154 Q0 170 -40 154 Z" fill="#3DBB74"/>
+        <path d="M16 152 L28 190 L12 192 L6 156 Z" fill="#2FA866"/>
+        <!-- hat -->
+        <path d="M-46 56 C-40 8 8 -24 62 -6 C46 6 42 30 46 56 Z" fill="#D7262E"/>
+        <path d="M-46 56 C-40 8 8 -24 62 -6 C52 0 46 8 44 18 C20 4 -20 14 -46 56 Z" fill="#E83D44" opacity="0.6"/>
+        <rect x="-54" y="46" width="108" height="20" rx="10" fill="#FFFFFF"/>
+        <circle cx="64" cy="-4" r="13" fill="#FFFFFF"/>
+      </g>
+      <!-- side flaps -->
+      <polygon points="150,166 172,144 116,108 90,136" fill="#E8434A" stroke="#A3141B" stroke-width="2" stroke-linejoin="round"/>
+      <polygon points="410,166 388,144 444,108 470,136" fill="#E8434A" stroke="#A3141B" stroke-width="2" stroke-linejoin="round"/>
+      <!-- box front -->
+      <rect x="150" y="166" width="260" height="126" rx="4" fill="#D7262E"/>
+      <rect x="150" y="266" width="260" height="26" rx="4" fill="#A3141B" opacity="0.55"/>
+      <rect x="150" y="166" width="260" height="8" fill="#A3141B" opacity="0.5"/>
+      <rect x="194" y="198" width="172" height="60" rx="10" fill="#FFF6E5"/>
+      <text x="280" y="240" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="31" letter-spacing="3" fill="#B3141C">DONATE</text>
+      <!-- holly on the label -->
+      <g transform="translate(200 202)">
+        <path d="M0 0 C-6 -14 -24 -14 -30 -4 C-22 -4 -20 4 -12 4 C-14 10 -6 12 0 0 Z" fill="#3DBB74"/>
+        <path d="M0 0 C4 -15 22 -18 30 -10 C22 -8 22 0 14 2 C16 8 8 12 0 0 Z" fill="#2FA866"/>
+        <circle cx="-4" cy="2" r="6" fill="#E23A3F"/><circle cx="6" cy="4" r="6" fill="#E23A3F"/><circle cx="1" cy="-6" r="6" fill="#E23A3F"/>
+      </g>
+    </svg>
+
+    <h1 class="title">
+      <span class="t1"><span class="hatted">T<svg class="title-hat" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M14 78 C18 40 52 8 104 22 C88 30 84 52 88 78 Z" fill="#D7262E"/>
+        <path d="M14 78 C18 40 52 8 104 22 C94 26 88 32 86 40 C64 28 34 40 14 78 Z" fill="#E83D44" opacity="0.6"/>
+        <rect x="4" y="70" width="96" height="20" rx="10" fill="#FFFFFF"/>
+        <circle cx="106" cy="22" r="12" fill="#FFFFFF"/>
+      </svg></span>OY &amp; BOOK</span>
+      <span class="t2">DRIVE</span>
+    </h1>
+
+    <p class="org"><b>Play It Forward</b><br>benefiting kids at the PAL Center &amp; Footsteps Child Care</p>
+
+    <p class="collect">Collecting toys, books, puzzles &amp; games</p>
+    <p class="collect-sub">new or gently used, at the following locations:</p>
+
+    <section class="info">
+      <div class="left">
+        <div class="date">
+          <span class="ico">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E4D33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="0.6" fill="#0E4D33"/><circle cx="12" cy="14.5" r="0.6" fill="#0E4D33"/><circle cx="16" cy="14.5" r="0.6" fill="#0E4D33"/><circle cx="8" cy="18" r="0.6" fill="#0E4D33"/></svg>
+          </span>
+          <div class="date-v">January –<br>February 2027</div>
+        </div>
+        <div class="brand">
+          <img src="../assets/logo-icon.svg" alt="">
+          <div><div class="brand-name">Play It Forward</div><div class="brand-tag">TOY &amp; GAME DRIVES</div></div>
+        </div>
+      </div>
+
+      <div class="locs" id="locs"></div>
+    </section>
+
+  </div>
+  <div class="thanks">Thank you for helping every kid have something to unwrap!</div>
+</div>
+
+<script>
+  // Drop-off locations, north to south. Edit this list to update the poster.
+  const LOCATIONS = [
+    ['Laurel Street Arts', 'San Mateo'],
+    ['Spirit Play Labs', 'Belmont'],
+    ['CalColor', 'Belmont'],
+    ['Reach and Teach', 'San Carlos'],
+    ['Session Zero', 'San Carlos'],
+    ['Sunshine HK Cafe', 'San Carlos'],
+    ['The Reading Bug', 'Redwood City'],
+  ];
+  const pinSvg = '<svg width="21" height="21" viewBox="0 0 24 24" fill="#0E4D33"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>';
+  document.getElementById('locs').innerHTML = LOCATIONS.map(([name, city]) =>
+    `<div class="loc"><span class="pin">${pinSvg}</span><div class="loc-t">${name}<span>${city}</span></div></div>`
+  ).join('');
+
+  // Clothesline across the top: stockings, ornaments, candy canes and gingerbread men.
+  const items = {
+    stocking: (c, flip) => `<g transform="scale(${flip ? -1 : 1} 1)"><path d="M-12 18 L-12 46 Q-12 62 4 62 L16 62 Q28 62 28 51 Q28 41 16 41 L12 41 L12 18 Z" fill="${c}"/><circle cx="-3" cy="32" r="2.6" fill="#FFFFFF" opacity="0.8"/><circle cx="5" cy="44" r="2.6" fill="#FFFFFF" opacity="0.8"/><circle cx="16" cy="53" r="2.6" fill="#FFFFFF" opacity="0.8"/><rect x="-16" y="6" width="32" height="15" rx="5" fill="#FFFFFF"/></g>`,
+    ornament: (c, band) => `<rect x="-6" y="6" width="12" height="9" rx="2" fill="#F6C945"/><circle cx="0" cy="34" r="21" fill="${c}"/><path d="M-21 34 Q-10 28 0 34 Q10 40 21 34" stroke="${band}" stroke-width="5" fill="none"/><ellipse cx="-8" cy="26" rx="5" ry="7" fill="#FFFFFF" opacity="0.35"/>`,
+    cane: () => `<path d="M8 64 L8 24 A11 11 0 0 0 -14 24 L-14 30" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M8 64 L8 24 A11 11 0 0 0 -14 24 L-14 30" stroke="#D7262E" stroke-width="9" fill="none" stroke-dasharray="6 6"/>`,
+    ginger: () => `<g fill="#C27A3E" stroke="#C27A3E" stroke-linecap="round"><circle cx="0" cy="18" r="11" stroke="none"/><line x1="-17" y1="33" x2="17" y2="33" stroke-width="10"/><rect x="-10" y="25" width="20" height="26" rx="8" stroke="none"/><line x1="-5" y1="48" x2="-11" y2="62" stroke-width="10"/><line x1="5" y1="48" x2="11" y2="62" stroke-width="10"/></g><circle cx="-4" cy="16" r="1.8" fill="#FFFFFF"/><circle cx="4" cy="16" r="1.8" fill="#FFFFFF"/><path d="M-4 22 Q0 25 4 22" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="0" cy="33" r="2.4" fill="#D7262E"/><circle cx="0" cy="42" r="2.4" fill="#D7262E"/><path d="M-21 31 q2 4 4 0 q2 4 4 0 M13 31 q2 4 4 0 q2 4 4 0" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>`,
+    star: () => `<path d="M0 6 L7 22 L24 23 L11 34 L15 51 L0 42 L-15 51 L-11 34 L-24 23 L-7 22 Z" fill="#F6C945" stroke="#D9A21F" stroke-width="2" stroke-linejoin="round"/>`,
+  };
+  const row = [
+    items.stocking('#D7262E'), items.ornament('#F6C945', '#D7262E'), items.cane(), items.ginger(),
+    items.stocking('#3DBB74', true), items.star(), items.ornament('#E23A3F', '#FFFFFF'), items.stocking('#D7262E'),
+    items.ginger(), items.cane(), items.ornament('#3DBB74', '#F6C945'), items.stocking('#F6C945', true),
+  ];
+  const W = 1004, x0 = -10, x1 = W + 10, sag = 44, yTop = 16;
+  const curveY = t => yTop + 4 * sag * t * (1 - t);
+  let svg = `<path d="M ${x0} ${yTop} Q ${W / 2} ${yTop + 2 * sag} ${x1} ${yTop}" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5" fill="none"/>`;
+  row.forEach((g, i) => {
+    const x = 52 + i * ((W - 104) / (row.length - 1));
+    const t = (x - x0) / (x1 - x0);
+    const y = curveY(t);
+    const tilt = (i % 2 ? 1 : -1) * (3 + (i % 3) * 2);
+    svg += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt})">${g}<rect x="-4" y="-9" width="8" height="19" rx="2" fill="#E0A96D"/><rect x="-4" y="-1" width="8" height="2" fill="#A8723F"/></g>`;
+  });
+  document.getElementById('garland').innerHTML = svg;
+
+  // Snowfall: big and small flakes, sparkles and dots, mostly around the box.
+  const flakes = [
+    [70, 170, 62, .85], [190, 240, 34, .7], [104, 330, 46, .8], [250, 160, 24, .55], [40, 430, 30, .55],
+    [890, 168, 58, .85], [790, 236, 32, .7], [870, 330, 48, .8], [740, 160, 22, .55], [950, 430, 30, .55],
+    [955, 1150, 64, .12],
+  ];
+  document.getElementById('flakes').innerHTML = flakes.map(([x, y, s, o]) =>
+    `<use href="#flake" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" opacity="${o}"/>`).join('');
+  const sparks = [
+    [300, 200, 22, '#F6C945'], [700, 205, 22, '#F6C945'], [150, 385, 18, '#FFFFFF'], [850, 385, 18, '#FFFFFF'],
+    [305, 340, 14, '#FFFFFF'], [700, 335, 16, '#FFFFFF'], [60, 260, 16, '#F6C945'], [945, 262, 16, '#F6C945'],
+
+  ];
+  document.getElementById('sparks').innerHTML = sparks.map(([x, y, s, c]) =>
+    `<use href="#spark" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" style="color:${c}"/>`).join('');
+  const dots = [];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) {
+    const side = i % 2 ? 1 : 0;
+    const x = side ? 700 + rnd() * 290 : 14 + rnd() * 290;
+    const y = 140 + rnd() * 200;
+    dots.push(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.4 + rnd() * 2.4).toFixed(1)}" opacity="${(0.35 + rnd() * 0.5).toFixed(2)}"/>`);
+  }
+  document.getElementById('dots').innerHTML = dots.join('');
+</script>
+</body>
+</html>
