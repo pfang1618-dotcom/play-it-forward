@@ -82,31 +82,26 @@
     font-size: 25px; color: var(--red-deep);
   }
 
-  .when {
-    position: relative; z-index: 2; margin-top: 30px;
-    display: flex; align-items: center; gap: 26px;
+  /* Blank card for dates and drop-off locations, to fill in later. */
+  .slots {
+    position: relative; z-index: 2; margin-top: 30px; width: 660px;
+    display: grid; grid-template-columns: 1fr 34px 1fr;
+    background: rgba(255, 255, 255, 0.8); border: 3px solid var(--red); border-radius: 24px;
+    box-shadow: 5px 6px 0 rgba(158, 15, 21, 0.14);
+    padding: 18px 22px 16px;
   }
-  .date { display: flex; align-items: center; gap: 14px; }
-  .ico { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 3px 4px 0 rgba(158, 15, 21, 0.16); }
-  .date-k { font-family: 'Bebas Neue', sans-serif; font-size: 25px; letter-spacing: 0.04em; color: var(--red-deep); line-height: 1; }
-  .date-v { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 31px; color: var(--wine); line-height: 1.1; }
-  .divider { width: 46px; height: 46px; flex: none; }
-  .logo { display: flex; align-items: center; gap: 12px; }
-  .logo img { width: 78px; height: 78px; flex: none; }
-  .logo-n { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 27px; color: var(--wine); line-height: 1.05; }
-  .logo-t { font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 0.12em; color: var(--red); margin-top: 3px; }
-
-  .pill {
-    position: relative; z-index: 2; margin-top: 26px;
-    border: 3px solid var(--red); border-radius: 999px; background: rgba(255, 255, 255, 0.7);
-    padding: 9px 40px 11px;
-    font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600;
-    font-size: 27px; color: var(--red);
+  .slot-h {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.05em; color: var(--red-deep); line-height: 1;
   }
+  .slot-ico { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
+  .slot-body { height: 92px; }
+  .slot-div { justify-self: center; width: 0; border-left: 2px dashed rgba(211, 20, 27, 0.3); margin: 4px 0; }
+  .slots-holly { position: absolute; left: 50%; top: -25px; width: 58px; height: 46px; transform: translateX(-50%); }
 
   .tagline {
     position: relative; z-index: 2; margin-top: 16px;
-    font-family: "DM Serif Display", serif; font-size: 36px; color: var(--wine); letter-spacing: -0.005em;
+    font-family: "DM Serif Display", serif; font-size: 33px; color: var(--wine); letter-spacing: -0.005em;
   }
 
   .snowman { position: absolute; z-index: 3; left: -44px; bottom: -54px; width: 236px; height: 314px; }
@@ -299,25 +294,24 @@
     <p class="collect">Collecting toys, books, plushies, puzzles &amp; games</p>
     <p class="collect-sub">new or gently used, for kids of all ages</p>
 
-    <div class="when">
-      <div class="date">
-        <span class="ico">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="12" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="16" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="8" cy="18" r="0.6" fill="#FFF8EC"/></svg>
-        </span>
-        <div><div class="date-k">Donate anytime in</div><div class="date-v">January &amp; February 2027</div></div>
-      </div>
-      <svg class="divider" viewBox="-30 -24 60 48" aria-hidden="true">
+    <section class="slots">
+      <svg class="slots-holly" viewBox="-30 -24 60 48" aria-hidden="true">
         <path d="M0 0 C-6 -14 -24 -14 -30 -4 C-22 -4 -20 4 -12 4 C-14 10 -6 12 0 0 Z" fill="#1C8A45"/>
         <path d="M0 0 C4 -15 22 -18 30 -10 C22 -8 22 0 14 2 C16 8 8 12 0 0 Z" fill="#26A257"/>
         <circle cx="-4" cy="2" r="6" fill="#D3141B"/><circle cx="6" cy="4" r="6" fill="#D3141B"/><circle cx="1" cy="-6" r="6" fill="#D3141B"/>
       </svg>
-      <div class="logo">
-        <img src="../assets/logo-icon.svg" alt="">
-        <div><div class="logo-n">Play It Forward</div><div class="logo-t">Toy &amp; Game Drives</div></div>
+      <div class="slot">
+        <div class="slot-h"><span class="slot-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Dates</div>
+        <!-- Add the dates here later, e.g. <p>January 5 – February 27</p> -->
+        <div class="slot-body" id="dates"></div>
       </div>
-    </div>
-
-    <div class="pill">Look for our donation boxes around town!</div>
+      <div class="slot-div"></div>
+      <div class="slot">
+        <div class="slot-h"><span class="slot-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFF8EC"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>Drop-off locations</div>
+        <!-- Add the drop-off locations here later -->
+        <div class="slot-body" id="locations"></div>
+      </div>
+    </section>
 
     <p class="tagline">Turning generosity into playtime.</p>
 
