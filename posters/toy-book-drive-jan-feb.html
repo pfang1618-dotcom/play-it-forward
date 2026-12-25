@@ -4,286 +4,447 @@
 <meta charset="UTF-8">
 <title>Toy &amp; Book Drive Poster (January to February)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bebas+Neue&family=DM+Serif+Display&family=Playfair+Display+SC:wght@700;900&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=block" rel="stylesheet">
 <style>
-  /* Layout follows the Winter Sock Drive poster: framed panel, clothesline of
-     hanging items, donation box, two-line title, gold "collecting" line, then
-     date + logo on the left and drop-off locations on the right. */
+  /* Layout follows the Winter Sock Drive poster (framed panel, clothesline,
+     donation box, two-line title, date + logo at the bottom). The look follows
+     the Play It Forward raffle poster: cream paper, wine + red type, line-art
+     snowflakes, cocoa, a snowman and a pile of presents. */
   :root {
-    --frame: #C21E26;
-    --frame-dark: #9A141B;
-    --pine: #0E4D33;
-    --pine-mid: #146343;
-    --pine-deep: #0A3B27;
-    --gold: #F6C945;
-    --white: #FFFFFF;
-    --mist: #CFE6D8;
-    --red: #D7262E;
-    --berry: #E23A3F;
-    --leaf: #3DBB74;
+    --red: #D3141B;
+    --red-deep: #9E0F15;
+    --wine: #7C0B10;
+    --cream: #FFF9EF;
+    --green: #1C8A45;
+    --gold: #F0B23C;
+    --kraft: #E2A766;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--frame); }
-  body { font-family: 'Poppins', Arial, sans-serif; color: var(--white); }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #B5121B; }
+  body { font-family: 'Archivo', Arial, sans-serif; color: var(--wine); font-variant-numeric: lining-nums; }
 
-  .poster { position: relative; width: 1080px; height: 1350px; padding: 38px 38px 78px; background: var(--frame); }
+  .poster { position: relative; width: 1080px; height: 1350px; padding: 34px 34px 76px; background: #B5121B; }
+  .stripe {
+    width: 100%; height: 100%; padding: 8px;
+    background: repeating-linear-gradient(45deg, #FFF9EF 0 11px, #D3141B 11px 22px);
+  }
   .panel {
     position: relative; width: 100%; height: 100%; overflow: hidden;
-    background: radial-gradient(ellipse 80% 55% at 50% 26%, var(--pine-mid) 0%, var(--pine) 58%, var(--pine-deep) 100%);
+    background: radial-gradient(ellipse 90% 60% at 50% 38%, #FFFDF8 0%, #FFF9EF 55%, #FCEFDD 100%);
     display: flex; flex-direction: column; align-items: center;
-    padding: 112px 52px 0;
+    padding: 118px 40px 0;
   }
-  .deco { position: absolute; inset: 0; pointer-events: none; }
+  .deco, .ground { position: absolute; left: 0; pointer-events: none; }
+  .deco { top: 0; }
+  .ground { bottom: 0; }
   .garland { position: absolute; top: 0; left: 0; }
 
-  .hero-art { position: relative; z-index: 1; width: 520px; height: 305px; }
-
-  .title {
-    position: relative; z-index: 1; text-align: center; margin-top: 14px;
-    font-weight: 800; color: var(--white); line-height: 0.96; letter-spacing: -0.01em;
-    text-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+  .brand {
+    position: relative; z-index: 2;
+    font-family: 'Playfair Display SC', serif; font-weight: 900;
+    font-size: 34px; letter-spacing: 0.02em; color: var(--red);
+    text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px;
   }
-  .title .t1 { display: block; font-size: 104px; }
-  .title .t2 { display: block; font-size: 120px; letter-spacing: 0.01em; }
+
+  .hero-art { position: relative; z-index: 2; margin-top: 4px; width: 660px; height: 278px; }
+
+  .title { position: relative; z-index: 2; text-align: center; line-height: 1; margin-top: 2px; }
+  .title .t1 {
+    display: block; font-family: 'DM Serif Display', serif; font-size: 128px;
+    color: var(--wine); letter-spacing: -0.035em; line-height: 0.88;
+    text-shadow: 4px 5px 0 rgba(60, 20, 10, 0.16);
+  }
+  .title .t2 {
+    display: block; font-family: 'Archivo', sans-serif; font-weight: 900;
+    font-variation-settings: 'wdth' 125; font-size: 126px; letter-spacing: 0.02em;
+    color: var(--red); line-height: 0.95; margin-top: 4px;
+    text-shadow: 4px 5px 0 rgba(60, 20, 10, 0.14);
+  }
   .hatted { position: relative; display: inline-block; }
-  .title-hat { position: absolute; left: 4px; top: -63px; width: 96px; height: 80px; transform: rotate(-12deg); filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.22)); }
+  .title-hat { position: absolute; width: 74px; height: 62px; left: -14px; top: 2px; transform: rotate(-18deg); filter: drop-shadow(0 3px 0 rgba(60, 20, 10, 0.18)); }
 
-  .org {
-    position: relative; z-index: 1; margin-top: 18px; text-align: center;
-    font-size: 26px; font-weight: 500; line-height: 1.3; color: var(--white);
+  .sub {
+    position: relative; z-index: 2; margin-top: 18px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600;
+    font-size: 27px; color: var(--wine);
   }
-  .org b { font-weight: 700; }
+  .sub b { font-weight: 700; color: var(--red-deep); }
 
   .collect {
-    position: relative; z-index: 1; margin-top: 16px; text-align: center;
-    font-weight: 700; font-size: 40px; line-height: 1.15; color: var(--gold); letter-spacing: -0.005em;
+    position: relative; z-index: 2; margin-top: 16px; text-align: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 50px; letter-spacing: 0.02em;
+    color: var(--green); line-height: 1;
   }
   .collect-sub {
-    position: relative; z-index: 1; margin-top: 4px; text-align: center;
-    font-weight: 700; font-size: 26px; color: var(--gold);
+    position: relative; z-index: 2; margin-top: 6px; text-align: center;
+    font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600;
+    font-size: 25px; color: var(--red-deep);
   }
 
-  .info {
-    position: relative; z-index: 1; margin-top: 26px; width: 100%;
-    display: grid; grid-template-columns: 330px 1fr; gap: 30px; align-items: center;
+  .when {
+    position: relative; z-index: 2; margin-top: 30px;
+    display: flex; align-items: center; gap: 26px;
   }
-  .left { display: flex; flex-direction: column; gap: 34px; }
-  .date { display: flex; align-items: center; gap: 16px; }
-  .ico { flex: none; width: 70px; height: 70px; border-radius: 50%; background: var(--white); display: grid; place-items: center; }
-  .date-v { font-size: 29px; font-weight: 500; line-height: 1.12; }
+  .date { display: flex; align-items: center; gap: 14px; }
+  .ico { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 3px 4px 0 rgba(158, 15, 21, 0.16); }
+  .date-k { font-family: 'Bebas Neue', sans-serif; font-size: 25px; letter-spacing: 0.04em; color: var(--red-deep); line-height: 1; }
+  .date-v { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 31px; color: var(--wine); line-height: 1.1; }
+  .divider { width: 46px; height: 46px; flex: none; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo img { width: 78px; height: 78px; flex: none; }
+  .logo-n { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; font-size: 27px; color: var(--wine); line-height: 1.05; }
+  .logo-t { font-family: 'Bebas Neue', sans-serif; font-size: 19px; letter-spacing: 0.12em; color: var(--red); margin-top: 3px; }
 
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .brand img { width: 92px; height: 92px; flex: none; filter: drop-shadow(0 3px 0 rgba(0,0,0,0.2)); }
-  .brand-name { font-size: 25px; font-weight: 700; line-height: 1.1; }
-  .brand-tag { font-size: 13.5px; font-weight: 600; letter-spacing: 0.16em; color: var(--gold); margin-top: 5px; }
+  .pill {
+    position: relative; z-index: 2; margin-top: 26px;
+    border: 3px solid var(--red); border-radius: 999px; background: rgba(255, 255, 255, 0.7);
+    padding: 9px 40px 11px;
+    font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600;
+    font-size: 27px; color: var(--red);
+  }
 
-  .locs { display: flex; flex-direction: column; gap: 9px; }
-  .loc { display: flex; align-items: center; gap: 14px; }
-  .pin { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--white); display: grid; place-items: center; }
-  .loc-t { font-size: 23px; font-weight: 600; line-height: 1.15; }
-  .loc-t span { font-weight: 400; color: var(--mist); font-size: 19px; margin-left: 6px; }
+  .tagline {
+    position: relative; z-index: 2; margin-top: 16px;
+    font-family: "DM Serif Display", serif; font-size: 36px; color: var(--wine); letter-spacing: -0.005em;
+  }
+
+  .snowman { position: absolute; z-index: 3; left: -44px; bottom: -54px; width: 236px; height: 314px; }
+  .gifts { position: absolute; z-index: 3; right: -12px; bottom: -6px; width: 340px; height: 220px; }
 
   .thanks {
-    position: absolute; left: 0; right: 0; bottom: 24px; text-align: center;
-    font-size: 21px; font-weight: 500; font-style: italic; color: var(--white);
+    position: absolute; left: 0; right: 0; bottom: 22px; text-align: center;
+    font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600;
+    font-size: 25px; color: #FFF3DC;
   }
 </style>
 </head>
 <body>
 <div class="poster">
+ <div class="stripe">
   <div class="panel">
 
-    <!-- background: snowflakes, sparkles and snow dots, thickest around the box like the sock poster -->
-    <svg class="deco" width="1004" height="1234" viewBox="0 0 1004 1234" aria-hidden="true">
+    <!-- shared drawing pieces -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <defs>
-        <symbol id="flake" viewBox="-50 -50 100 100">
-          <g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <g id="arm"><line x1="0" y1="0" x2="0" y2="-45"/><polyline points="-11,-39 0,-29 11,-39"/><polyline points="-8,-21 0,-13 8,-21"/></g>
-            <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
-            <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+        <!-- thin line-art snowflake, like the raffle poster's corners -->
+        <symbol id="lflake" viewBox="-50 -50 100 100">
+          <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g id="larm"><line x1="0" y1="-4" x2="0" y2="-46"/><polyline points="-12,-40 0,-30 12,-40"/><polyline points="-9,-24 0,-16 9,-24"/><circle cx="0" cy="-47" r="0.6"/></g>
+            <use href="#larm" transform="rotate(60)"/><use href="#larm" transform="rotate(120)"/>
+            <use href="#larm" transform="rotate(180)"/><use href="#larm" transform="rotate(240)"/><use href="#larm" transform="rotate(300)"/>
+            <polygon points="0,-8 7,-4 7,4 0,8 -7,4 -7,-4"/>
           </g>
         </symbol>
         <symbol id="spark" viewBox="-10 -10 20 20">
           <path d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10 Z" fill="currentColor"/>
         </symbol>
+        <radialGradient id="snowG" cx="0.38" cy="0.34" r="0.72">
+          <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE5EE"/>
+        </radialGradient>
+        <linearGradient id="mugG" x1="0" x2="1">
+          <stop offset="0" stop-color="#E8303A"/><stop offset="0.55" stop-color="#D3141B"/><stop offset="1" stop-color="#A80F16"/>
+        </linearGradient>
       </defs>
-      <g id="flakes" style="color:#FFFFFF"></g>
+    </svg>
+
+    <!-- background: line snowflakes, sparkles, red dots -->
+    <svg class="deco" width="996" height="1226" viewBox="0 0 996 1226" aria-hidden="true">
+      <g id="flakes" style="color:#E1323B"></g>
       <g id="sparks"></g>
-      <g id="dots" fill="#FFFFFF"></g>
+      <g id="dots" fill="#E1323B"></g>
+    </svg>
+
+    <!-- green ribbon trailing from the snowman toward the presents -->
+    <svg class="ground" width="996" height="140" viewBox="0 0 996 140" aria-hidden="true">
+      <path d="M120 92 C160 58 196 122 238 92 S318 60 358 92 S438 124 478 94 S558 62 598 92 S678 122 720 98" stroke="#1FA34A" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M120 92 C160 58 196 122 238 92 S318 60 358 92 S438 124 478 94 S558 62 598 92 S678 122 720 98" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3" fill="none" stroke-linecap="round" transform="translate(0 -3)"/>
     </svg>
 
     <!-- clothesline of Christmas things, filled in by the script below -->
-    <svg class="garland" id="garland" width="1004" height="150" viewBox="0 0 1004 150" aria-hidden="true"></svg>
+    <svg class="garland" id="garland" width="996" height="140" viewBox="0 0 996 140" aria-hidden="true"></svg>
 
-    <!-- donation box with toys, wrapped for Christmas -->
-    <svg class="hero-art" viewBox="0 -28 560 328" aria-hidden="true">
-      <ellipse cx="280" cy="292" rx="190" ry="10" fill="#000" opacity="0.22"/>
-      <!-- box interior -->
-      <polygon points="150,166 410,166 388,144 172,144" fill="#7E0F15"/>
-      <!-- green book -->
-      <g transform="rotate(-16 200 170)">
-        <rect x="170" y="56" width="50" height="118" rx="5" fill="#3DBB74"/>
-        <rect x="170" y="56" width="10" height="118" rx="3" fill="#239055"/>
-        <rect x="184" y="84" width="30" height="7" rx="3" fill="#FFF3D6"/>
-        <rect x="184" y="98" width="20" height="6" rx="3" fill="#FFF3D6"/>
+    <div class="brand">Play It Forward</div>
+
+    <!-- books, the donation box and a mug of cocoa -->
+    <svg class="hero-art" viewBox="0 -30 760 320" aria-hidden="true">
+      <ellipse cx="380" cy="288" rx="330" ry="10" fill="#7C0B10" opacity="0.1"/>
+
+      <!-- stack of books -->
+      <g>
+        <rect x="44" y="256" width="146" height="32" rx="4" fill="#1C8A45"/>
+        <rect x="174" y="260" width="12" height="24" fill="#FFF3DC"/><path d="M176 266h8M176 272h8M176 278h8" stroke="#E2CDAE" stroke-width="1.5"/>
+        <rect x="62" y="256" width="9" height="32" fill="#F0B23C"/>
+        <rect x="58" y="226" width="124" height="30" rx="4" fill="#D3141B"/>
+        <rect x="166" y="230" width="12" height="22" fill="#FFF3DC"/><path d="M168 236h8M168 242h8M168 248h8" stroke="#E2CDAE" stroke-width="1.5"/>
+        <rect x="74" y="226" width="8" height="30" fill="#FFE2A8"/><rect x="88" y="226" width="4" height="30" fill="#FFE2A8"/>
+        <rect x="50" y="198" width="134" height="28" rx="4" fill="#2B4C7E"/>
+        <rect x="168" y="202" width="12" height="20" fill="#FFF3DC"/><path d="M170 208h8M170 214h8" stroke="#E2CDAE" stroke-width="1.5"/>
+        <rect x="96" y="206" width="44" height="12" rx="3" fill="#F0B23C"/>
+        <!-- ornament resting on top, with a holly sprig -->
+        <circle cx="146" cy="182" r="16" fill="#D3141B"/>
+        <rect x="140" y="161" width="12" height="7" rx="2" fill="#F0B23C"/>
+        <ellipse cx="140" cy="176" rx="4" ry="6" fill="#FFFFFF" opacity="0.4"/>
+        <path d="M146 182 m-16 0 q8 -6 16 0 q8 6 16 0" stroke="#FFF3DC" stroke-width="3" fill="none"/>
+        <g transform="translate(94 196)">
+          <path d="M0 0 C-6 -14 -24 -14 -30 -4 C-22 -4 -20 4 -12 4 C-14 10 -6 12 0 0 Z" fill="#1C8A45"/>
+          <path d="M0 0 C4 -15 22 -18 30 -10 C22 -8 22 0 14 2 C16 8 8 12 0 0 Z" fill="#26A257"/>
+          <circle cx="-4" cy="0" r="5.5" fill="#D3141B"/><circle cx="6" cy="2" r="5.5" fill="#D3141B"/><circle cx="1" cy="-7" r="5.5" fill="#D3141B"/>
+        </g>
       </g>
-      <!-- board game box -->
-      <g transform="rotate(-6 236 170)">
-        <rect x="206" y="88" width="64" height="86" rx="5" fill="#F6C945"/>
-        <rect x="214" y="96" width="48" height="48" rx="4" fill="#FFFFFF"/>
-        <rect x="214" y="96" width="24" height="24" fill="#D7262E"/><rect x="238" y="120" width="24" height="24" fill="#D7262E"/>
-        <circle cx="226" cy="132" r="6" fill="#0E4D33"/><circle cx="250" cy="108" r="6" fill="#0E4D33"/>
+
+      <!-- donation box with toys -->
+      <g transform="translate(100 0)">
+        <polygon points="150,166 410,166 388,144 172,144" fill="#9C5F2E"/>
+        <g transform="rotate(-16 200 170)">
+          <rect x="170" y="56" width="50" height="118" rx="5" fill="#1C8A45"/>
+          <rect x="170" y="56" width="10" height="118" rx="3" fill="#146B35"/>
+          <rect x="184" y="84" width="30" height="7" rx="3" fill="#FFF3D6"/>
+          <rect x="184" y="98" width="20" height="6" rx="3" fill="#FFF3D6"/>
+        </g>
+        <g transform="rotate(-6 236 170)">
+          <rect x="206" y="88" width="64" height="86" rx="5" fill="#F0B23C"/>
+          <rect x="214" y="96" width="48" height="48" rx="4" fill="#FFFFFF"/>
+          <rect x="214" y="96" width="24" height="24" fill="#D3141B"/><rect x="238" y="120" width="24" height="24" fill="#D3141B"/>
+          <circle cx="226" cy="132" r="6" fill="#2B4C7E"/><circle cx="250" cy="108" r="6" fill="#2B4C7E"/>
+        </g>
+        <g transform="rotate(14 392 150)">
+          <path d="M398 172 L398 62 A20 20 0 0 0 358 62 L358 72" stroke="#E3CFB6" stroke-width="19" fill="none" stroke-linecap="round"/>
+          <path d="M398 172 L398 62 A20 20 0 0 0 358 62 L358 72" stroke="#FFFFFF" stroke-width="15" fill="none" stroke-linecap="round"/>
+          <path d="M398 172 L398 62 A20 20 0 0 0 358 62 L358 72" stroke="#D3141B" stroke-width="15" fill="none" stroke-dasharray="11 11"/>
+        </g>
+        <g transform="rotate(8 372 140)">
+          <rect x="338" y="104" width="64" height="56" rx="4" fill="#F0B23C"/>
+          <rect x="334" y="96" width="72" height="16" rx="3" fill="#DFA02C"/>
+          <rect x="364" y="96" width="12" height="64" fill="#D3141B"/>
+          <path d="M370 97 C352 78 340 92 362 98 Z M370 97 C388 78 400 92 378 98 Z" fill="#D3141B"/>
+        </g>
+        <g transform="translate(304 2)">
+          <circle cx="-38" cy="58" r="18" fill="#9A5F33"/><circle cx="-38" cy="58" r="8.5" fill="#EBC092"/>
+          <ellipse cx="0" cy="170" rx="52" ry="44" fill="#A8693A"/>
+          <circle cx="0" cy="96" r="50" fill="#B37543"/>
+          <ellipse cx="0" cy="114" rx="22" ry="17" fill="#EBC092"/>
+          <circle cx="-17" cy="90" r="5.5" fill="#3A2213"/><circle cx="17" cy="90" r="5.5" fill="#3A2213"/>
+          <circle cx="-15.5" cy="88.5" r="1.6" fill="#fff"/><circle cx="18.5" cy="88.5" r="1.6" fill="#fff"/>
+          <ellipse cx="0" cy="107" rx="7.5" ry="5.5" fill="#3A2213"/>
+          <path d="M-8 120 Q0 127 8 120" stroke="#3A2213" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="-27" cy="110" r="7" fill="#E88C7A" opacity="0.45"/><circle cx="27" cy="110" r="7" fill="#E88C7A" opacity="0.45"/>
+          <path d="M-40 140 Q0 156 40 140 L40 154 Q0 170 -40 154 Z" fill="#1C8A45"/>
+          <path d="M-30 146 L-30 158 M-15 150 L-15 162 M0 151 L0 163 M15 150 L15 162 M30 146 L30 158" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2.5"/>
+          <path d="M16 152 L28 190 L12 192 L6 156 Z" fill="#167A3C"/>
+          <path d="M-46 56 C-40 8 8 -24 62 -6 C46 6 42 30 46 56 Z" fill="#D3141B"/>
+          <path d="M-46 56 C-40 8 8 -24 62 -6 C52 0 46 8 44 18 C20 4 -20 14 -46 56 Z" fill="#E8303A" opacity="0.6"/>
+          <rect x="-54" y="46" width="108" height="20" rx="10" fill="#FFFFFF" stroke="#E6D6C2" stroke-width="2"/>
+          <circle cx="64" cy="-4" r="13" fill="#FFFFFF" stroke="#E6D6C2" stroke-width="2"/>
+        </g>
+        <polygon points="150,166 172,144 116,108 90,136" fill="#F1BD84" stroke="#C98648" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="410,166 388,144 444,108 470,136" fill="#F1BD84" stroke="#C98648" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="150" y="166" width="260" height="126" rx="4" fill="#E2A766"/>
+        <rect x="150" y="266" width="260" height="26" rx="4" fill="#D08B4B" opacity="0.6"/>
+        <rect x="150" y="166" width="260" height="8" fill="#C98648" opacity="0.5"/>
+        <rect x="272" y="166" width="16" height="126" fill="#D3141B"/>
+        <rect x="272" y="166" width="4" height="126" fill="#9E0F15" opacity="0.35"/>
+        <rect x="194" y="198" width="172" height="60" rx="10" fill="#FFF8EC" stroke="#D3141B" stroke-width="3"/>
+        <text x="280" y="240" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="31" letter-spacing="3" fill="#D3141B">DONATE</text>
+        <g transform="translate(200 202)">
+          <path d="M0 0 C-6 -14 -24 -14 -30 -4 C-22 -4 -20 4 -12 4 C-14 10 -6 12 0 0 Z" fill="#1C8A45"/>
+          <path d="M0 0 C4 -15 22 -18 30 -10 C22 -8 22 0 14 2 C16 8 8 12 0 0 Z" fill="#26A257"/>
+          <circle cx="-4" cy="2" r="6" fill="#D3141B"/><circle cx="6" cy="4" r="6" fill="#D3141B"/><circle cx="1" cy="-6" r="6" fill="#D3141B"/>
+        </g>
       </g>
-      <!-- candy cane -->
-      <g transform="rotate(14 392 150)">
-        <path d="M398 172 L398 62 A20 20 0 0 0 358 62 L358 72" stroke="#FFFFFF" stroke-width="15" fill="none" stroke-linecap="round"/>
-        <path d="M398 172 L398 62 A20 20 0 0 0 358 62 L358 72" stroke="#D7262E" stroke-width="15" fill="none" stroke-dasharray="11 11"/>
-      </g>
-      <!-- small gold gift behind the bear's shoulder -->
-      <g transform="rotate(8 372 140)">
-        <rect x="338" y="104" width="64" height="56" rx="4" fill="#F6C945"/>
-        <rect x="334" y="96" width="72" height="16" rx="3" fill="#E5B12E"/>
-        <rect x="364" y="96" width="12" height="64" fill="#D7262E"/>
-        <path d="M370 97 C352 78 340 92 362 98 Z M370 97 C388 78 400 92 378 98 Z" fill="#D7262E"/>
-      </g>
-      <!-- teddy bear in a Santa hat -->
-      <g transform="translate(304 2)">
-        <circle cx="-38" cy="58" r="18" fill="#9A5F33"/><circle cx="-38" cy="58" r="8.5" fill="#EBC092"/>
-        <ellipse cx="0" cy="170" rx="52" ry="44" fill="#A8693A"/>
-        <circle cx="0" cy="96" r="50" fill="#B37543"/>
-        <ellipse cx="0" cy="114" rx="22" ry="17" fill="#EBC092"/>
-        <circle cx="-17" cy="90" r="5.5" fill="#3A2213"/><circle cx="17" cy="90" r="5.5" fill="#3A2213"/>
-        <circle cx="-15.5" cy="88.5" r="1.6" fill="#fff"/><circle cx="18.5" cy="88.5" r="1.6" fill="#fff"/>
-        <ellipse cx="0" cy="107" rx="7.5" ry="5.5" fill="#3A2213"/>
-        <path d="M-8 120 Q0 127 8 120" stroke="#3A2213" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <circle cx="-27" cy="110" r="7" fill="#E88C7A" opacity="0.45"/><circle cx="27" cy="110" r="7" fill="#E88C7A" opacity="0.45"/>
-        <!-- scarf -->
-        <path d="M-40 140 Q0 156 40 140 L40 154 Q0 170 -40 154 Z" fill="#3DBB74"/>
-        <path d="M16 152 L28 190 L12 192 L6 156 Z" fill="#2FA866"/>
-        <!-- hat -->
-        <path d="M-46 56 C-40 8 8 -24 62 -6 C46 6 42 30 46 56 Z" fill="#D7262E"/>
-        <path d="M-46 56 C-40 8 8 -24 62 -6 C52 0 46 8 44 18 C20 4 -20 14 -46 56 Z" fill="#E83D44" opacity="0.6"/>
-        <rect x="-54" y="46" width="108" height="20" rx="10" fill="#FFFFFF"/>
-        <circle cx="64" cy="-4" r="13" fill="#FFFFFF"/>
-      </g>
-      <!-- side flaps -->
-      <polygon points="150,166 172,144 116,108 90,136" fill="#E8434A" stroke="#A3141B" stroke-width="2" stroke-linejoin="round"/>
-      <polygon points="410,166 388,144 444,108 470,136" fill="#E8434A" stroke="#A3141B" stroke-width="2" stroke-linejoin="round"/>
-      <!-- box front -->
-      <rect x="150" y="166" width="260" height="126" rx="4" fill="#D7262E"/>
-      <rect x="150" y="266" width="260" height="26" rx="4" fill="#A3141B" opacity="0.55"/>
-      <rect x="150" y="166" width="260" height="8" fill="#A3141B" opacity="0.5"/>
-      <rect x="194" y="198" width="172" height="60" rx="10" fill="#FFF6E5"/>
-      <text x="280" y="240" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="31" letter-spacing="3" fill="#B3141C">DONATE</text>
-      <!-- holly on the label -->
-      <g transform="translate(200 202)">
-        <path d="M0 0 C-6 -14 -24 -14 -30 -4 C-22 -4 -20 4 -12 4 C-14 10 -6 12 0 0 Z" fill="#3DBB74"/>
-        <path d="M0 0 C4 -15 22 -18 30 -10 C22 -8 22 0 14 2 C16 8 8 12 0 0 Z" fill="#2FA866"/>
-        <circle cx="-4" cy="2" r="6" fill="#E23A3F"/><circle cx="6" cy="4" r="6" fill="#E23A3F"/><circle cx="1" cy="-6" r="6" fill="#E23A3F"/>
+
+      <!-- mug of cocoa -->
+      <g>
+        <path d="M626 128 C614 112 638 100 626 84" stroke="#7C0B10" stroke-opacity="0.22" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M656 124 C644 108 668 96 656 80" stroke="#7C0B10" stroke-opacity="0.22" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M694 214 C732 208 734 264 690 262" stroke="#B3121A" stroke-width="15" fill="none" stroke-linecap="round"/>
+        <path d="M588 196 L593 270 Q595 288 614 288 L666 288 Q685 288 687 270 L692 196 Z" fill="url(#mugG)"/>
+        <rect x="602" y="208" width="9" height="62" rx="4.5" fill="#FFFFFF" opacity="0.28"/>
+        <use href="#lflake" x="618" y="220" width="46" height="46" style="color:#FFFFFF"/>
+        <ellipse cx="640" cy="196" rx="52" ry="9" fill="#9E0F15"/>
+        <ellipse cx="640" cy="196" rx="46" ry="6" fill="#6B3A1F"/>
+        <path d="M612 196 L606 130 A12 12 0 0 0 582 132 L583 142" stroke="#E3CFB6" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M612 196 L606 130 A12 12 0 0 0 582 132 L583 142" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M612 196 L606 130 A12 12 0 0 0 582 132 L583 142" stroke="#D3141B" stroke-width="9" fill="none" stroke-dasharray="7 7"/>
+        <g fill="#FFFDF7" stroke="#E6D6C2" stroke-width="2">
+          <circle cx="614" cy="186" r="18"/><circle cx="666" cy="186" r="18"/><circle cx="640" cy="176" r="24"/>
+          <circle cx="642" cy="156" r="16"/><circle cx="648" cy="142" r="9"/>
+        </g>
+        <ellipse cx="640" cy="193" rx="48" ry="9" fill="#FFFDF7"/>
+        <g stroke-linecap="round" stroke-width="3.2">
+          <line x1="622" y1="178" x2="628" y2="175" stroke="#F0B23C"/><line x1="646" y1="168" x2="651" y2="172" stroke="#1C8A45"/>
+          <line x1="660" y1="182" x2="666" y2="180" stroke="#D3141B"/><line x1="636" y1="186" x2="640" y2="191" stroke="#2B4C7E"/>
+          <line x1="638" y1="152" x2="644" y2="150" stroke="#D3141B"/><line x1="612" y1="190" x2="617" y2="193" stroke="#1C8A45"/>
+          <line x1="652" y1="158" x2="655" y2="163" stroke="#F0B23C"/><line x1="670" y1="192" x2="675" y2="190" stroke="#F0B23C"/>
+        </g>
       </g>
     </svg>
 
     <h1 class="title">
-      <span class="t1"><span class="hatted">T<svg class="title-hat" viewBox="0 0 120 100" aria-hidden="true">
-        <path d="M14 78 C18 40 52 8 104 22 C88 30 84 52 88 78 Z" fill="#D7262E"/>
-        <path d="M14 78 C18 40 52 8 104 22 C94 26 88 32 86 40 C64 28 34 40 14 78 Z" fill="#E83D44" opacity="0.6"/>
-        <rect x="4" y="70" width="96" height="20" rx="10" fill="#FFFFFF"/>
-        <circle cx="106" cy="22" r="12" fill="#FFFFFF"/>
-      </svg></span>OY &amp; BOOK</span>
+      <span class="t1"><span class="hatted">t<svg class="title-hat" viewBox="0 0 120 100" aria-hidden="true">
+        <path d="M14 78 C18 40 52 8 104 22 C88 30 84 52 88 78 Z" fill="#D3141B"/>
+        <path d="M14 78 C18 40 52 8 104 22 C94 26 88 32 86 40 C64 28 34 40 14 78 Z" fill="#E8303A" opacity="0.6"/>
+        <rect x="4" y="70" width="96" height="20" rx="10" fill="#FFFFFF" stroke="#E6D6C2" stroke-width="2.5"/>
+        <circle cx="106" cy="22" r="12" fill="#FFFFFF" stroke="#E6D6C2" stroke-width="2.5"/>
+      </svg></span>oy &amp; book</span>
       <span class="t2">DRIVE</span>
     </h1>
 
-    <p class="org"><b>Play It Forward</b><br>benefiting kids at the PAL Center &amp; Footsteps Child Care</p>
+    <p class="sub">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 C5 15.5 2 12.3 2 8.6 2 5.8 4.2 3.6 7 3.6c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 2.8 0 5 2.2 5 5 0 3.7-3 6.9-10 12.4z" fill="#D3141B" transform="rotate(-12 12 12)"/></svg>
+      <span>benefiting kids at the <b>PAL Center</b> &amp; <b>Footsteps Child Care</b></span>
+      <svg width="30" height="30" viewBox="-12 -12 24 24" aria-hidden="true"><g stroke="#D3141B" stroke-width="3.2" stroke-linecap="round"><line x1="0" y1="-10" x2="0" y2="10"/><line x1="-10" y1="0" x2="10" y2="0"/><line x1="-7" y1="-7" x2="7" y2="7"/><line x1="-7" y1="7" x2="7" y2="-7"/></g></svg>
+    </p>
 
-    <p class="collect">Collecting toys, books, puzzles &amp; games</p>
-    <p class="collect-sub">new or gently used, at the following locations:</p>
+    <p class="collect">Collecting toys, books, plushies, puzzles &amp; games</p>
+    <p class="collect-sub">new or gently used, for kids of all ages</p>
 
-    <section class="info">
-      <div class="left">
-        <div class="date">
-          <span class="ico">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0E4D33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="0.6" fill="#0E4D33"/><circle cx="12" cy="14.5" r="0.6" fill="#0E4D33"/><circle cx="16" cy="14.5" r="0.6" fill="#0E4D33"/><circle cx="8" cy="18" r="0.6" fill="#0E4D33"/></svg>
-          </span>
-          <div class="date-v">January –<br>February 2027</div>
-        </div>
-        <div class="brand">
-          <img src="../assets/logo-icon.svg" alt="">
-          <div><div class="brand-name">Play It Forward</div><div class="brand-tag">TOY &amp; GAME DRIVES</div></div>
-        </div>
+    <div class="when">
+      <div class="date">
+        <span class="ico">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFF8EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="12" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="16" cy="14.5" r="0.6" fill="#FFF8EC"/><circle cx="8" cy="18" r="0.6" fill="#FFF8EC"/></svg>
+        </span>
+        <div><div class="date-k">Donate anytime in</div><div class="date-v">January &amp; February 2027</div></div>
       </div>
+      <svg class="divider" viewBox="-30 -24 60 48" aria-hidden="true">
+        <path d="M0 0 C-6 -14 -24 -14 -30 -4 C-22 -4 -20 4 -12 4 C-14 10 -6 12 0 0 Z" fill="#1C8A45"/>
+        <path d="M0 0 C4 -15 22 -18 30 -10 C22 -8 22 0 14 2 C16 8 8 12 0 0 Z" fill="#26A257"/>
+        <circle cx="-4" cy="2" r="6" fill="#D3141B"/><circle cx="6" cy="4" r="6" fill="#D3141B"/><circle cx="1" cy="-6" r="6" fill="#D3141B"/>
+      </svg>
+      <div class="logo">
+        <img src="../assets/logo-icon.svg" alt="">
+        <div><div class="logo-n">Play It Forward</div><div class="logo-t">Toy &amp; Game Drives</div></div>
+      </div>
+    </div>
 
-      <div class="locs" id="locs"></div>
-    </section>
+    <div class="pill">Look for our donation boxes around town!</div>
+
+    <p class="tagline">Turning generosity into playtime.</p>
+
+    <!-- snowman peeking in from the bottom-left corner -->
+    <svg class="snowman" viewBox="0 0 240 320" aria-hidden="true">
+      <circle cx="100" cy="266" r="94" fill="url(#snowG)" stroke="#D8CCBC" stroke-width="2"/>
+      <path d="M182 232 L236 196" stroke="#7A4A26" stroke-width="6" stroke-linecap="round"/>
+      <path d="M222 205 L230 184 M226 202 L240 208" stroke="#7A4A26" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="104" cy="226" r="6.5" fill="#2A2320"/><circle cx="100" cy="256" r="6.5" fill="#2A2320"/>
+      <circle cx="112" cy="128" r="56" fill="url(#snowG)" stroke="#D8CCBC" stroke-width="2"/>
+      <!-- scarf -->
+      <path d="M56 170 Q112 196 170 168 L174 190 Q112 220 54 192 Z" fill="#D3141B"/>
+      <path d="M60 176 Q112 200 168 174" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="2 7" fill="none" stroke-linecap="round" opacity="0.8"/>
+      <path d="M140 190 L162 258 L136 262 L122 196 Z" fill="#B8111A"/>
+      <rect x="138" y="226" width="26" height="7" fill="#FFFFFF" opacity="0.85" transform="rotate(-16 151 230)"/>
+      <path d="M138 262 l-2 10 M145 261 l-1 10 M152 260 l0 10 M159 259 l1 10" stroke="#B8111A" stroke-width="3" stroke-linecap="round"/>
+      <!-- face -->
+      <circle cx="84" cy="142" r="9" fill="#F4A3A0" opacity="0.5"/><circle cx="142" cy="140" r="9" fill="#F4A3A0" opacity="0.5"/>
+      <circle cx="96" cy="120" r="6.5" fill="#2A2320"/><circle cx="130" cy="118" r="6.5" fill="#2A2320"/>
+      <circle cx="98" cy="118" r="2" fill="#FFFFFF"/><circle cx="132" cy="116" r="2" fill="#FFFFFF"/>
+      <path d="M112 132 L170 142 L112 146 Z" fill="#F08A24"/>
+      <path d="M124 136 L128 144 M138 138 L141 144" stroke="#C96A14" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#2A2320"><circle cx="90" cy="154" r="3.2"/><circle cx="99" cy="160" r="3.2"/><circle cx="110" cy="163" r="3.2"/><circle cx="121" cy="161" r="3.2"/><circle cx="130" cy="156" r="3.2"/></g>
+      <!-- Santa hat -->
+      <g transform="rotate(-12 112 80)">
+        <path d="M62 82 C66 30 112 4 172 18 C152 30 148 56 162 82 Z" fill="#D3141B"/>
+        <path d="M62 82 C66 30 112 4 172 18 C160 24 152 32 148 42 C122 30 84 44 62 82 Z" fill="#E8303A" opacity="0.6"/>
+        <rect x="52" y="72" width="122" height="24" rx="12" fill="#FFFFFF" stroke="#E0D2C0" stroke-width="2"/>
+        <circle cx="174" cy="18" r="14" fill="#FFFFFF" stroke="#E0D2C0" stroke-width="2"/>
+      </g>
+    </svg>
+
+    <!-- pile of presents in the bottom-right corner -->
+    <svg class="gifts" viewBox="0 0 340 220" aria-hidden="true">
+      <path d="M318 220 L318 44 A16 16 0 0 0 286 44 L286 56" stroke="#E3CFB6" stroke-width="15" fill="none" stroke-linecap="round"/>
+      <path d="M318 220 L318 44 A16 16 0 0 0 286 44 L286 56" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M318 220 L318 44 A16 16 0 0 0 286 44 L286 56" stroke="#D3141B" stroke-width="11" fill="none" stroke-dasharray="9 9"/>
+      <!-- tall kraft box, red ribbon -->
+      <rect x="150" y="62" width="104" height="158" rx="4" fill="#E2A766"/>
+      <rect x="150" y="62" width="16" height="158" fill="#C98648" opacity="0.45"/>
+      <rect x="196" y="62" width="14" height="158" fill="#D3141B"/><rect x="150" y="118" width="104" height="14" fill="#D3141B"/>
+      <path d="M203 62 C180 30 156 52 199 64 Z M203 62 C226 30 250 52 207 64 Z" fill="#D3141B"/><circle cx="203" cy="62" r="7" fill="#9E0F15"/>
+      <!-- red box, gold ribbon -->
+      <rect x="232" y="104" width="108" height="116" rx="4" fill="#D3141B"/>
+      <rect x="232" y="104" width="14" height="116" fill="#9E0F15" opacity="0.4"/>
+      <rect x="279" y="104" width="13" height="116" fill="#F0B23C"/><rect x="232" y="148" width="108" height="13" fill="#F0B23C"/>
+      <path d="M285 104 C266 78 244 96 282 106 Z M285 104 C304 78 326 96 288 106 Z" fill="#F0B23C"/><circle cx="285" cy="104" r="6.5" fill="#D99A22"/>
+      <!-- blue box, white ribbon -->
+      <rect x="30" y="122" width="132" height="98" rx="4" fill="#3C6FB6"/>
+      <rect x="24" y="112" width="144" height="22" rx="3" fill="#4A82CC"/>
+      <rect x="89" y="112" width="15" height="108" fill="#FFFFFF" stroke="#C9D6E6" stroke-width="1.5"/>
+      <path d="M96 112 C70 78 40 98 92 114 Z M96 112 C122 78 152 98 100 114 Z" fill="#FFFFFF" stroke="#C9D6E6" stroke-width="2"/>
+      <path d="M92 114 L78 140 M100 114 L114 140" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="96" cy="112" r="7.5" fill="#FFFFFF" stroke="#C9D6E6" stroke-width="2"/>
+      <!-- small green box in front -->
+      <rect x="138" y="168" width="88" height="52" rx="3" fill="#1C8A45"/>
+      <rect x="176" y="168" width="11" height="52" fill="#D3141B"/>
+      <path d="M181 168 C168 150 152 162 178 170 Z M181 168 C194 150 210 162 184 170 Z" fill="#D3141B"/>
+      <!-- peppermint lollipop -->
+      <path d="M24 220 L42 156" stroke="#E3CFB6" stroke-width="9" stroke-linecap="round"/>
+      <path d="M24 220 L42 156" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/>
+      <g id="pep-pile"></g>
+    </svg>
 
   </div>
-  <div class="thanks">Thank you for helping every kid have something to unwrap!</div>
+ </div>
+ <div class="thanks">Thank you for helping every kid have something to unwrap!</div>
 </div>
 
 <script>
-  // Drop-off locations, north to south. Edit this list to update the poster.
-  const LOCATIONS = [
-    ['Laurel Street Arts', 'San Mateo'],
-    ['Spirit Play Labs', 'Belmont'],
-    ['CalColor', 'Belmont'],
-    ['Reach and Teach', 'San Carlos'],
-    ['Session Zero', 'San Carlos'],
-    ['Sunshine HK Cafe', 'San Carlos'],
-    ['The Reading Bug', 'Redwood City'],
-  ];
-  const pinSvg = '<svg width="21" height="21" viewBox="0 0 24 24" fill="#0E4D33"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>';
-  document.getElementById('locs').innerHTML = LOCATIONS.map(([name, city]) =>
-    `<div class="loc"><span class="pin">${pinSvg}</span><div class="loc-t">${name}<span>${city}</span></div></div>`
-  ).join('');
+  // A peppermint swirl: white disc with curved red wedges.
+  function peppermint(cx, cy, r) {
+    let s = `<circle cx="${cx}" cy="${cy}" r="${r + 1.5}" fill="#E3CFB6"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF"/>`;
+    for (let k = 0; k < 6; k++) {
+      const a0 = (k / 6) * 2 * Math.PI, a1 = a0 + Math.PI / 6;
+      const p = (a) => `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+      const c = `${(cx + r * 0.55 * Math.cos(a0 + 0.9)).toFixed(1)} ${(cy + r * 0.55 * Math.sin(a0 + 0.9)).toFixed(1)}`;
+      s += `<path d="M${cx} ${cy} Q${c} ${p(a0)} A${r} ${r} 0 0 1 ${p(a1)} Q${c} ${cx} ${cy}Z" fill="#D3141B"/>`;
+    }
+    return s + `<circle cx="${cx}" cy="${cy}" r="${(r * 0.2).toFixed(1)}" fill="#FFFFFF"/>`;
+  }
+  document.getElementById('pep-pile').innerHTML = peppermint(46, 146, 27);
 
-  // Clothesline across the top: stockings, ornaments, candy canes and gingerbread men.
+  // Clothesline across the top.
+  const outline = 'stroke="#7C0B10" stroke-opacity="0.18" stroke-width="1.5"';
   const items = {
-    stocking: (c, flip) => `<g transform="scale(${flip ? -1 : 1} 1)"><path d="M-12 18 L-12 46 Q-12 62 4 62 L16 62 Q28 62 28 51 Q28 41 16 41 L12 41 L12 18 Z" fill="${c}"/><circle cx="-3" cy="32" r="2.6" fill="#FFFFFF" opacity="0.8"/><circle cx="5" cy="44" r="2.6" fill="#FFFFFF" opacity="0.8"/><circle cx="16" cy="53" r="2.6" fill="#FFFFFF" opacity="0.8"/><rect x="-16" y="6" width="32" height="15" rx="5" fill="#FFFFFF"/></g>`,
-    ornament: (c, band) => `<rect x="-6" y="6" width="12" height="9" rx="2" fill="#F6C945"/><circle cx="0" cy="34" r="21" fill="${c}"/><path d="M-21 34 Q-10 28 0 34 Q10 40 21 34" stroke="${band}" stroke-width="5" fill="none"/><ellipse cx="-8" cy="26" rx="5" ry="7" fill="#FFFFFF" opacity="0.35"/>`,
-    cane: () => `<path d="M8 64 L8 24 A11 11 0 0 0 -14 24 L-14 30" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M8 64 L8 24 A11 11 0 0 0 -14 24 L-14 30" stroke="#D7262E" stroke-width="9" fill="none" stroke-dasharray="6 6"/>`,
-    ginger: () => `<g fill="#C27A3E" stroke="#C27A3E" stroke-linecap="round"><circle cx="0" cy="18" r="11" stroke="none"/><line x1="-17" y1="33" x2="17" y2="33" stroke-width="10"/><rect x="-10" y="25" width="20" height="26" rx="8" stroke="none"/><line x1="-5" y1="48" x2="-11" y2="62" stroke-width="10"/><line x1="5" y1="48" x2="11" y2="62" stroke-width="10"/></g><circle cx="-4" cy="16" r="1.8" fill="#FFFFFF"/><circle cx="4" cy="16" r="1.8" fill="#FFFFFF"/><path d="M-4 22 Q0 25 4 22" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="0" cy="33" r="2.4" fill="#D7262E"/><circle cx="0" cy="42" r="2.4" fill="#D7262E"/><path d="M-21 31 q2 4 4 0 q2 4 4 0 M13 31 q2 4 4 0 q2 4 4 0" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>`,
-    star: () => `<path d="M0 6 L7 22 L24 23 L11 34 L15 51 L0 42 L-15 51 L-11 34 L-24 23 L-7 22 Z" fill="#F6C945" stroke="#D9A21F" stroke-width="2" stroke-linejoin="round"/>`,
+    stocking: (c, trim, flip) => `<g transform="scale(${flip ? -1 : 1} 1)"><path d="M-12 18 L-12 46 Q-12 62 4 62 L16 62 Q28 62 28 51 Q28 41 16 41 L12 41 L12 18 Z" fill="${c}"/><path d="M14 62 Q28 62 28 51 Q28 44 20 42 Q18 54 10 62 Z" fill="${trim}"/><path d="M-12 50 Q-12 62 4 62 L6 62 Q-4 56 -6 46 Z" fill="${trim}"/><path d="M-12 30 L12 30 M-12 35 L12 35" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="3 3" opacity="0.85"/><rect x="-16" y="6" width="32" height="15" rx="5" fill="#FFFFFF" ${outline}/><circle cx="-10" cy="21" r="3" fill="#FFFFFF"/><circle cx="-3" cy="22" r="3" fill="#FFFFFF"/><circle cx="4" cy="22" r="3" fill="#FFFFFF"/><circle cx="11" cy="21" r="3" fill="#FFFFFF"/></g>`,
+    mitten: (c, flip) => `<g transform="scale(${flip ? -1 : 1} 1)"><path d="M-14 20 L-14 46 Q-14 60 0 60 L4 60 Q18 60 18 46 L18 30 Q18 22 12 22 L12 20 Z" fill="${c}"/><path d="M12 34 Q24 30 24 40 Q24 48 16 48" fill="${c}"/><path d="M2 36 C-2 31 -9 33 -7 39 C-6 42 -2 44 2 47 C6 44 10 42 11 39 C13 33 6 31 2 36 Z" fill="#FFFFFF" opacity="0.9"/><rect x="-17" y="8" width="32" height="14" rx="5" fill="#FFFFFF" ${outline}/></g>`,
+    ornament: (c, band) => `<rect x="-6" y="6" width="12" height="9" rx="2" fill="#F0B23C"/><circle cx="0" cy="34" r="21" fill="${c}"/><path d="M-21 34 L-14 28 L-7 34 L0 28 L7 34 L14 28 L21 34" stroke="${band}" stroke-width="3.5" fill="none" stroke-linejoin="round"/><ellipse cx="-8" cy="26" rx="5" ry="7" fill="#FFFFFF" opacity="0.38"/>`,
+    cane: () => `<path d="M8 64 L8 24 A11 11 0 0 0 -14 24 L-14 30" stroke="#E3CFB6" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M8 64 L8 24 A11 11 0 0 0 -14 24 L-14 30" stroke="#FFFFFF" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M8 64 L8 24 A11 11 0 0 0 -14 24 L-14 30" stroke="#D3141B" stroke-width="9" fill="none" stroke-dasharray="6 6"/>`,
+    ginger: () => `<g fill="#C27A3E" stroke="#C27A3E" stroke-linecap="round"><circle cx="0" cy="18" r="11" stroke="none"/><line x1="-17" y1="33" x2="17" y2="33" stroke-width="10"/><rect x="-10" y="25" width="20" height="26" rx="8" stroke="none"/><line x1="-5" y1="48" x2="-11" y2="62" stroke-width="10"/><line x1="5" y1="48" x2="11" y2="62" stroke-width="10"/></g><circle cx="-4" cy="16" r="1.8" fill="#FFFFFF"/><circle cx="4" cy="16" r="1.8" fill="#FFFFFF"/><path d="M-4 22 Q0 25 4 22" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="0" cy="33" r="2.4" fill="#D3141B"/><circle cx="0" cy="42" r="2.4" fill="#1C8A45"/><path d="M-21 31 q2 4 4 0 q2 4 4 0 M13 31 q2 4 4 0 q2 4 4 0" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>`,
+    star: () => `<path d="M0 6 L7 22 L24 23 L11 34 L15 51 L0 42 L-15 51 L-11 34 L-24 23 L-7 22 Z" fill="#F0B23C" stroke="#D3961F" stroke-width="2" stroke-linejoin="round"/>`,
+    pep: () => peppermint(0, 28, 19),
   };
   const row = [
-    items.stocking('#D7262E'), items.ornament('#F6C945', '#D7262E'), items.cane(), items.ginger(),
-    items.stocking('#3DBB74', true), items.star(), items.ornament('#E23A3F', '#FFFFFF'), items.stocking('#D7262E'),
-    items.ginger(), items.cane(), items.ornament('#3DBB74', '#F6C945'), items.stocking('#F6C945', true),
+    items.stocking('#D3141B', '#1C8A45'), items.ornament('#1C8A45', '#F0B23C'), items.cane(), items.ginger(),
+    items.mitten('#1C8A45'), items.star(), items.pep(), items.stocking('#1C8A45', '#D3141B', true),
+    items.ornament('#D3141B', '#FFF3DC'), items.ginger(), items.mitten('#D3141B', true), items.cane(),
   ];
-  const W = 1004, x0 = -10, x1 = W + 10, sag = 44, yTop = 16;
+  const W = 996, x0 = -10, x1 = W + 10, sag = 42, yTop = 14;
   const curveY = t => yTop + 4 * sag * t * (1 - t);
-  let svg = `<path d="M ${x0} ${yTop} Q ${W / 2} ${yTop + 2 * sag} ${x1} ${yTop}" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5" fill="none"/>`;
+  let svg = `<path d="M ${x0} ${yTop} Q ${W / 2} ${yTop + 2 * sag} ${x1} ${yTop}" stroke="#7C0B10" stroke-opacity="0.5" stroke-width="2.5" fill="none"/>`;
   row.forEach((g, i) => {
-    const x = 52 + i * ((W - 104) / (row.length - 1));
+    const x = 50 + i * ((W - 100) / (row.length - 1));
     const t = (x - x0) / (x1 - x0);
     const y = curveY(t);
     const tilt = (i % 2 ? 1 : -1) * (3 + (i % 3) * 2);
-    svg += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt})">${g}<rect x="-4" y="-9" width="8" height="19" rx="2" fill="#E0A96D"/><rect x="-4" y="-1" width="8" height="2" fill="#A8723F"/></g>`;
+    svg += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt})">${g}<rect x="-4" y="-9" width="8" height="19" rx="2" fill="#D9A066"/><rect x="-4" y="-1" width="8" height="2" fill="#9C5F2E"/></g>`;
   });
   document.getElementById('garland').innerHTML = svg;
 
-  // Snowfall: big and small flakes, sparkles and dots, mostly around the box.
+  // Line-art snowflakes and dots, heaviest in the upper corners like the raffle poster.
   const flakes = [
-    [70, 170, 62, .85], [190, 240, 34, .7], [104, 330, 46, .8], [250, 160, 24, .55], [40, 430, 30, .55],
-    [890, 168, 58, .85], [790, 236, 32, .7], [870, 330, 48, .8], [740, 160, 22, .55], [950, 430, 30, .55],
-    [955, 1150, 64, .12],
+    [64, 196, 104, 1], [158, 300, 46, .9], [44, 360, 34, .75], [214, 186, 26, .7],
+    [932, 196, 104, 1], [838, 300, 46, .9], [952, 360, 34, .75], [782, 186, 26, .7],
+    [54, 610, 40, .6], [944, 640, 40, .6],
   ];
   document.getElementById('flakes').innerHTML = flakes.map(([x, y, s, o]) =>
-    `<use href="#flake" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" opacity="${o}"/>`).join('');
-  const sparks = [
-    [300, 200, 22, '#F6C945'], [700, 205, 22, '#F6C945'], [150, 385, 18, '#FFFFFF'], [850, 385, 18, '#FFFFFF'],
-    [305, 340, 14, '#FFFFFF'], [700, 335, 16, '#FFFFFF'], [60, 260, 16, '#F6C945'], [945, 262, 16, '#F6C945'],
-
-  ];
-  document.getElementById('sparks').innerHTML = sparks.map(([x, y, s, c]) =>
-    `<use href="#spark" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" style="color:${c}"/>`).join('');
-  const dots = [];
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 70; i++) {
-    const side = i % 2 ? 1 : 0;
-    const x = side ? 700 + rnd() * 290 : 14 + rnd() * 290;
-    const y = 140 + rnd() * 200;
-    dots.push(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.4 + rnd() * 2.4).toFixed(1)}" opacity="${(0.35 + rnd() * 0.5).toFixed(2)}"/>`);
-  }
-  document.getElementById('dots').innerHTML = dots.join('');
+    `<use href="#lflake" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" opacity="${o}"/>`).join('');
+  const sparks = [[262, 250, 18], [736, 252, 18], [118, 470, 16], [880, 480, 16], [30, 700, 14], [966, 730, 14]];
+  document.getElementById('sparks').innerHTML = sparks.map(([x, y, s]) =>
+    `<use href="#spark" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" style="color:#F0B23C"/>`).join('');
+  const dots = [[124, 150], [18, 262], [118, 246], [208, 236], [100, 420], [20, 440], [236, 330],
+                [872, 150], [978, 262], [878, 246], [788, 236], [896, 420], [976, 440], [760, 330],
+                [140, 540], [860, 560], [24, 540], [972, 560]];
+  document.getElementById('dots').innerHTML = dots.map(([x, y], i) =>
+    `<circle cx="${x}" cy="${y}" r="${i % 3 ? 4 : 5.5}" opacity="${i % 2 ? 0.8 : 1}"/>`).join('');
 </script>
 </body>
 </html>
